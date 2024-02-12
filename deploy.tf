@@ -51,6 +51,7 @@ locals {
   volume_ids = [ for val in openstack_blockstorage_volume_v3.volumes : val.id]
 }
 
+
 resource "openstack_compute_volume_attach_v2" "vol_attach" {
   count = length(openstack_compute_instance_v2.Instance)
   instance_id = local.vm_ids[count.index]
