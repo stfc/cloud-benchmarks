@@ -1,0 +1,12 @@
+flavor_name: "l3.nano"
+image_name: "ubuntu-jammy-22.04-nogui"
+keypair_name: 
+deploy_volume: false
+volume_size: 25
+deploy_share: false
+share_size: 25
+
+remote_user:
+commands:
+  - git clone https://github.com/stfc/st2-cloud-pack
+  - touch test.txt
