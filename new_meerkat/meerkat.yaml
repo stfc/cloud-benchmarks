@@ -12,6 +12,7 @@
         project_path: terraform/
         state: present
         force_init: true
+        overwrite_init: true
     
     - name: refresh inventory
       ansible.builtin.meta: refresh_inventory
@@ -27,7 +28,6 @@
     ansible.builtin.wait_for_connection:
 
   - name: create file
-    # shell: touch heelo.txt
     shell: "{{ item }}"
     with_items: "{{ commands }}"
 
