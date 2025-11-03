@@ -1,0 +1,49 @@
+
+- name: configure terrafrom template
+  ansible.builtin.template:
+    src: deploy.tf.j2
+    dest: terraform/deploy.tf
+
+- name: run terraform
+  community.general.terraform:
+    project_path: terraform/
+    state: present
+    force_init: true
+    overwrite_init: true
+
+- name: refresh inventory
+  ansible.builtin.meta: refresh_inventory
+
+# - hosts: meerkat
+#   gather_facts: false
+
+#   vars_files:
+#     - variables.yaml
+
+# tasks:
+# - name: wait for connection
+#   ansible.builtin.wait_for_connection:
+#   delegate_to: meerkat
+- name: wait for connection
+  wait_for:
+    port: 22
+    host: "{{ groups['meerkat'][0] }}"
+
+- name: wait for ...
+  wait_for:
+    timeout: 60
+
+- name: create file
+  shell: "{{ item }}"
+  with_items: "{{ commands }}"
+  delegate_to: "{{ groups['meerkat'][0] }}"
+  register: result
+
+# - hosts: localhost
+#   tasks:
+- name: destroy terraform
+  community.general.terraform:
+    project_path: terraform/
+    state: absent
+  when: dont_destroy is not defined
+
