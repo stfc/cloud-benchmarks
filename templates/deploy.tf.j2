@@ -34,14 +34,6 @@ resource "openstack_compute_instance_v2" "Instance" {
   }
 }
 
-#locals {
-#  vm_ids = [ for val in openstack_compute_instance_v2.Instance : val.id]
-#  vm_names = [ for val in openstack_compute_instance_v2.Instance : val.name]
-#  vm_ips = [for val in openstack_compute_instance_v2.Instance : val.access_ip_v4]
-#  vm_images = [ for val in openstack_compute_instance_v2.Instance : val.image_name]
-#  vm_flavors = [ for val in openstack_compute_instance_v2.Instance : val.flavor_name]
-#}
-
 ##############################################################################
 {% if deploy_volume == true %}
 ### Deploy volume storage
@@ -82,13 +74,7 @@ resource "openstack_sharedfilesystem_share_access_v2" "share_access" {
   access_to    = "meerkat-manila"
   access_level = "rw"
 }
-
-#locals {
-#  share_access_key = [for val in openstack_sharedfilesystem_share_access_v2.share_access : val.access_key]
-#}
-
 {% endif %}
-
 
 ##################################################################################################################
 ### Extract terrafrom data for ansible
