@@ -1,0 +1,10 @@
+keypair_name: 
+deploy_volume: false
+volume_size: 
+deploy_share: false
+share_size: 
+
+remote_user: ""
+commands:
+
+flavor_image:

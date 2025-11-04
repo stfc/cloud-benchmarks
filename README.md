@@ -1,26 +1,25 @@
 # Meerkat Benchmarking
-This is the Meerkat benchmarking tool, which uses Ansible to spin up VMs in Openstack, run a benchmark on them and shut those VMs down.
+This is the Meerkat benchmarking tool, which uses Ansible to spin up a series of VMs in Openstack, run a benchmark (or other software) on deployed VM and then destroys the VM when it is done.
 
-Currently Meerkat has the following benchmarks available:
-- HEPScore, a CPU benchmark
-- Sysbench, a storage benchmark
+# Initial setup
+Run the `setup.sh` script (currently only works on Ubuntu) to install the prerequisites.
 
-## Running Meerkat
-Meerkat requires Openstack credentials to create or delete VMs. These can be obtained by creating an application credential and putting it in the clouds.yaml file in ~/.config/openstack.
+# Configuration
+To configure Meerkat fill in the variables in the `variables.yaml` file as described below:
+- `keypair_name`: The name of the ssh keypair in openstack to attach to the deployed VM. It must also be available for Meerkat to use on the local machine as well. **This should be within quotation marks**
+- `deploy_volume`: Whether to deploy a volume and attach to the VM (Default: `false`)
+- `volume_size`: The size of the volume to deploy in GB
+- `deploy_share`: Whether to deploy a share and attach to the VM (Default: `false`)
+- `share_size`: The size of the share to deploy in GB
+- `remote_user`: The remote user for ansible to connect as on the deployed VM
+- `commands`: A list of commands to run on the deployed machine to setup/run the benchmark. eg:
+`commands:`\
+&nbsp; &nbsp; ` - git clone <url>` \
+&nbsp; &nbsp; ` - ansible-playbook <path to playbook>`
+- `flavor_image`: A list of flavor name and image name combinations to deploy VMs of. In the form of:
+`flavor_name:` \
+&nbsp; &nbsp; ` - [<flavor_name>, <image_name>]` \
+&nbsp; &nbsp;` - [<flavor_name_2>, <image_name>]`
 
-Meerkat can be run from this directory with the command:
 
-`./run-meerkat.sh -k <KEYPAIR_NAME>`
-
-Where:
-- `<KEYPAIR_NAME>` is the name of the Openstack keypair that will be used to by Meerkat to access VMs.
-
-To select which benchmark to run:
-You must change the groups called in 'staging-openstack.yaml'
-
-You must also set some variables in the `vars` folder for the benchmark you want to run:
-- `db_ip`
-    - The URL of a VictoriaMetrics instance for benchmarks to send their results to
-- `db_port`
-    - The port of your VictoriaMetrics instance to send to (default 8428)
 
