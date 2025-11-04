@@ -2,7 +2,8 @@
 This is the Meerkat benchmarking tool, which uses Ansible to spin up a series of VMs in Openstack, run a benchmark (or other software) on deployed VM and then destroys the VM when it is done.
 
 # Initial setup
-Run the `setup.sh` script (currently only works on Ubuntu) to install the prerequisites.
+Run the `setup.sh` script (currently only works on Ubuntu) to install the prerequisites
+Meerkat will need access to openstack, so you will need to have a `clouds.yaml` file in `~/.config/openstack/clouds.yaml`
 
 # Configuration
 To configure Meerkat fill in the variables in the `variables.yaml` file as described below:
