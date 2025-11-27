@@ -1,39 +1,50 @@
-- name: set image and flavor variables
+- name: Destroy existing hardware
+  community.general.terraform:
+    project_path: terraform/
+    state: absent
+
+- name: Set image and flavor variables
   set_fact:
     flavor_name: "{{ item[0] }}"
     image_name: "{{ item[1] }}"
 
-- name: configure terrafrom template
+- name: Configure terrafrom template
   ansible.builtin.template:
     src: deploy.tf.j2
     dest: terraform/deploy.tf
 
-- name: run terraform
+- name: Run terraform
   community.general.terraform:
     project_path: terraform/
     state: present
     force_init: true
     overwrite_init: true
+  ignore_errors: true
+  register: terraform_output
 
 - name: refresh inventory
   ansible.builtin.meta: refresh_inventory
 
-- name: wait for connection
+- name: Wait for connection
   wait_for:
     port: 22
     host: "{{ groups['meerkat'][0] }}"
+  ignore_errors: true
+  when: terraform_output.failed == false
 
-- name: wait for ...
+- name: "Wait for connection #2"
   wait_for:
     timeout: 60
+  when: terraform_output.failed == false
 
-- name: create file
+- name: Run user commands
   shell: "{{ item }}"
   with_items: "{{ commands }}"
   delegate_to: "{{ groups['meerkat'][0] }}"
   register: result
+  when: terraform_output.failed == false
 
-- name: destroy terraform
+- name: Destroy terraform
   community.general.terraform:
     project_path: terraform/
     state: absent
